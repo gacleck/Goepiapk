@@ -1,0 +1,300 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer profile, contact details, delivery address in Bandung, and Braga Poin balance.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 25 },
+        "address": { "type": "string", "minLength": 0, "maxLength": 250 },
+        "points": { "type": "number" },
+        "tier": { "type": "string", "enum": ["Reguler", "Penikmat Braga", "Sultan Braga"] },
+        "totalOrders": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "phone", "address", "points", "tier", "totalOrders", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Coffee, non-coffee, pastry, and food items served at Goedang Kopi Braga.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["Best Seller Braga", "Kopi Susu Gula Aren", "Espresso Based", "Non-Coffee & Mocktail", "Cemilan & Pastry", "Makanan Berat"] },
+        "description": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "price": { "type": "number" },
+        "imageKey": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "imageUrl": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "isAvailable": { "type": "boolean" },
+        "isBestSeller": { "type": "boolean" },
+        "isCustomizable": { "type": "boolean" },
+        "prepMinutes": { "type": "number" },
+        "salesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "category", "description", "price", "imageKey", "imageUrl", "isAvailable", "isBestSeller", "isCustomizable", "prepMinutes", "salesCount", "createdAt", "updatedAt"]
+    },
+    "ProductOption": {
+      "title": "ProductOption",
+      "description": "Customization option (cup size, temperature, sugar level, ice level, add-on) with stock status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "group": { "type": "string", "enum": ["size", "temperature", "sugar", "ice", "addon"] },
+        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "extraPrice": { "type": "number" },
+        "isAvailable": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "group", "label", "extraPrice", "isAvailable", "sortOrder", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer coffee order supporting Pick Up, Delivery, and Dine-In with real-time kitchen status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 3, "maxLength": 30 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "customerPhone": { "type": "string", "minLength": 0, "maxLength": 25 },
+        "orderMethod": { "type": "string", "enum": ["pickup", "delivery", "dine_in"] },
+        "tableNumber": { "type": "string", "minLength": 0, "maxLength": 20 },
+        "deliveryAddress": { "type": "string", "minLength": 0, "maxLength": 250 },
+        "deliveryFee": { "type": "number" },
+        "deliveryProvider": { "type": "string", "enum": ["", "Gojek", "Grab", "inDriver"] },
+        "deliveryDistanceKm": { "type": "number" },
+        "deliveryDurationText": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "customerLat": { "type": "number" },
+        "customerLng": { "type": "number" },
+        "driverLat": { "type": "number" },
+        "driverLng": { "type": "number" },
+        "driverName": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "driverPhone": { "type": "string", "minLength": 0, "maxLength": 25 },
+        "driverPlate": { "type": "string", "minLength": 0, "maxLength": 24 },
+        "deliveryTrackingStatus": { "type": "string", "enum": ["", "searching_driver", "driver_assigned", "picked_up", "on_the_way", "arrived"] },
+        "subtotal": { "type": "number" },
+        "voucherCode": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "voucherDiscount": { "type": "number" },
+        "pointsUsed": { "type": "number" },
+        "pointsDiscount": { "type": "number" },
+        "pointsEarned": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["IDC", "QRIS", "OVO", "GoPay", "DANA", "GrabPay", "ShopeePay", "BCA VA", "Mandiri VA", "BNI VA", "BRI VA", "Permata VA", "CIMB Niaga VA", "BSI VA", "Danamon VA"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "paid"] },
+        "paymentReference": { "type": "string", "minLength": 0, "maxLength": 64 },
+        "paymentCode": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "paymentExpiresAt": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "paidAt": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "status": { "type": "string", "enum": ["awaiting_payment", "received", "preparing", "ready", "completed", "cancelled"] },
+        "itemCount": { "type": "number" },
+        "itemsSummary": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderNumber", "userId", "customerName", "customerPhone", "orderMethod", "tableNumber", "deliveryAddress", "deliveryFee", "deliveryProvider", "deliveryDistanceKm", "deliveryDurationText", "customerLat", "customerLng", "driverLat", "driverLng", "driverName", "driverPhone", "driverPlate", "deliveryTrackingStatus", "subtotal", "voucherCode", "voucherDiscount", "pointsUsed", "pointsDiscount", "pointsEarned", "totalAmount", "paymentMethod", "paymentStatus", "paymentReference", "paymentCode", "paymentExpiresAt", "paidAt", "status", "itemCount", "itemsSummary", "createdAt", "updatedAt"]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Customized line item inside an order.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "quantity": { "type": "number" },
+        "basePrice": { "type": "number" },
+        "unitPrice": { "type": "number" },
+        "totalPrice": { "type": "number" },
+        "size": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "temperature": { "type": "string", "minLength": 0, "maxLength": 20 },
+        "sugarLevel": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "iceLevel": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "addons": { "type": "array" },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 200 }
+      },
+      "required": ["id", "orderId", "productId", "productName", "quantity", "basePrice", "unitPrice", "totalPrice", "size", "temperature", "sugarLevel", "iceLevel", "addons", "notes"]
+    },
+    "Voucher": {
+      "title": "Voucher",
+      "description": "Promotional discount voucher managed by Goedang Kopi Braga.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 30, "pattern": "^[A-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "discountType": { "type": "string", "enum": ["fixed", "percent"] },
+        "discountValue": { "type": "number" },
+        "minPurchase": { "type": "number" },
+        "maxDiscount": { "type": "number" },
+        "validUntil": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "isActive": { "type": "boolean" },
+        "usageCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "title", "discountType", "discountValue", "minPurchase", "maxDiscount", "validUntil", "isActive", "usageCount", "updatedAt"]
+    },
+    "LoyaltyLog": {
+      "title": "LoyaltyLog",
+      "description": "Audit log of Braga Poin earned or redeemed by customers.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "type": { "type": "string", "enum": ["earn", "redeem", "bonus"] },
+        "pointsDelta": { "type": "number" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "orderId", "type", "pointsDelta", "description", "createdAt"]
+    },
+    "LoyaltyReward": {
+      "title": "LoyaltyReward",
+      "description": "Redeemable Braga Poin reward catalog item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "minLength": 0, "maxLength": 250 },
+        "pointsCost": { "type": "number" },
+        "voucherCode": { "type": "string", "minLength": 2, "maxLength": 30 },
+        "discountValue": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "description", "pointsCost", "voucherCode", "discountValue", "isActive", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Outlet hours, active prep estimate, and Braga Poin earning ratio.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "outletName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "address": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "isOpen": { "type": "boolean" },
+        "openHours": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "prepEstimate": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "pointsPerTenThousand": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "outletName", "address", "isOpen", "openHours", "prepEstimate", "pointsPerTenThousand", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized admin/cashier account record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "cashier", "barista"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "PaymentDevice": {
+      "title": "PaymentDevice",
+      "description": "POS payment terminal and gateway connection configuration for IDC, Virtual Account, GrabPay, GoPay, OVO, and DANA.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "channelKey": { "type": "string", "enum": ["IDC", "Virtual Account", "GrabPay", "GoPay", "OVO", "DANA"] },
+        "deviceName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "terminalId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "merchantId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "connectionType": { "type": "string", "enum": ["USB Serial", "Bluetooth POS", "LAN TCP/IP", "Cloud Webhook"] },
+        "portLabel": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["connected", "standby", "disconnected"] },
+        "isEnabled": { "type": "boolean" },
+        "autoReconcile": { "type": "boolean" },
+        "lastLatencyMs": { "type": "number" },
+        "lastPingAt": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "channelKey", "deviceName", "terminalId", "merchantId", "connectionType", "portLabel", "status", "isEnabled", "autoReconcile", "lastLatencyMs", "lastPingAt", "updatedAt"]
+    },
+    "ThermalPrinterDevice": {
+      "title": "ThermalPrinterDevice",
+      "description": "Thermal receipt & kitchen ESC/POS printer configuration for AdminPOS.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["cashier", "kitchen"] },
+        "printerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "connectionType": { "type": "string", "enum": ["USB / WebUSB", "Serial (COM/Baud)", "Bluetooth ESC/POS", "LAN TCP/IP (9100)", "Browser Print"] },
+        "interfaceAddress": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "paperWidth": { "type": "string", "enum": ["58mm", "80mm"] },
+        "baudRate": { "type": "number" },
+        "copies": { "type": "number" },
+        "autoPrintOnPaid": { "type": "boolean" },
+        "autoCut": { "type": "boolean" },
+        "openCashDrawer": { "type": "boolean" },
+        "printLogoHeader": { "type": "boolean" },
+        "footerNote": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "status": { "type": "string", "enum": ["connected", "standby", "disconnected"] },
+        "lastTestAt": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "role", "printerName", "connectionType", "interfaceAddress", "paperWidth", "baudRate", "copies", "autoPrintOnPaid", "autoCut", "openCashDrawer", "printLogoHeader", "footerNote", "status", "lastTestAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer profile & Braga Poin balance (owner or admin read only)."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Coffee & food catalog at Goedang Kopi Braga."
+    },
+    "/product_options/{optionId}": {
+      "schema": { "$ref": "#/entities/ProductOption" },
+      "description": "Cup sizes, sugar/ice levels, temperature, and add-on toppings."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Live customer orders synced between app and Kitchen POS."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Line items belonging to an order."
+    },
+    "/vouchers/{voucherId}": {
+      "schema": { "$ref": "#/entities/Voucher" },
+      "description": "Promo discount vouchers."
+    },
+    "/loyalty_logs/{logId}": {
+      "schema": { "$ref": "#/entities/LoyaltyLog" },
+      "description": "Braga Poin earn and redeem ledger."
+    },
+    "/loyalty_rewards/{rewardId}": {
+      "schema": { "$ref": "#/entities/LoyaltyReward" },
+      "description": "Braga Poin reward catalog."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Outlet hours, prep estimate, and point earning ratio."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized admin & barista accounts."
+    },
+    "/payment_devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/PaymentDevice" },
+      "description": "Connected POS payment terminals and gateway nodes for IDC, Virtual Account, GrabPay, GoPay, OVO, and DANA."
+    },
+    "/printer_devices/{printerId}": {
+      "schema": { "$ref": "#/entities/ThermalPrinterDevice" },
+      "description": "AdminPOS thermal receipt and kitchen ESC/POS printer connection settings."
+    }
+  }
+}
